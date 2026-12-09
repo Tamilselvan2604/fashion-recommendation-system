@@ -176,12 +176,20 @@ els.fileInput.addEventListener("change", (event) => {
 
 /* ---------- boot ---------- */
 async function boot() {
-  const [catRes, vecRes] = await Promise.all([
-    fetch("data/products.json"),
-    fetch("data/embeddings.json"),
-  ]);
-  const catalogue = await catRes.json();
-  const embeddings = await vecRes.json();
+  let catalogue, embeddings;
+  try {
+    const [catRes, vecRes] = await Promise.all([
+      fetch("data/products.json"),
+      fetch("data/embeddings.json"),
+    ]);
+    catalogue = await catRes.json();
+    embeddings = await vecRes.json();
+  } catch (err) {
+    // data/embeddings.json is built from the photos, not stored in git.
+    els.count.textContent = "No index yet. Run  python build_index.py  once, then reload.";
+    console.error(err);
+    return;
+  }
 
   state.products = catalogue.products;
   state.dim = embeddings.dim;
