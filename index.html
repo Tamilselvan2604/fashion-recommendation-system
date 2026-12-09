@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleMatch — Fashion Recommendation System</title>
+<meta name="description" content="Visual fashion recommender built with VGG16 deep features and cosine similarity.">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">SM</span>
+      <span>
+        <strong>StyleMatch</strong>
+        <small>Visual fashion search</small>
+      </span>
+    </a>
+    <span class="badge-model" title="Model used to read the images">
+      <span class="dot"></span> VGG16 · 512-d features
+    </span>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Fashion Recommendation System</p>
+        <h1>Pick any piece.<br>See what looks like it.</h1>
+        <p class="lede">
+          Every product photo is read by a VGG16 network and turned into a
+          512-number vector. Products with close vectors look alike.
+          Click an item below to start.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="upload-btn" hidden>
+            Upload a photo
+          </button>
+          <a class="btn btn-ghost" href="#catalogue">Browse catalogue</a>
+        </div>
+        <p class="hint" id="upload-hint" hidden>
+          Runs VGG16 on the server. Works when the app is started with <code>python app.py</code>.
+        </p>
+        <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+      <div class="hero-art">
+        <div class="art-card art-1"></div>
+        <div class="art-card art-2"></div>
+        <div class="art-card art-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="results" id="results" hidden>
+    <div class="wrap">
+      <div class="results-head">
+        <div class="query-box">
+          <div class="query-thumb" id="query-thumb"></div>
+          <div>
+            <p class="eyebrow">Showing items similar to</p>
+            <h2 id="query-name">—</h2>
+            <p class="muted" id="query-meta"></p>
+          </div>
+        </div>
+        <button class="btn btn-ghost small" id="clear-btn">Clear</button>
+      </div>
+      <div class="grid" id="results-grid"></div>
+    </div>
+  </section>
+
+  <section class="catalogue" id="catalogue">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The catalogue</h2>
+        <p class="muted" id="count">Loading items…</p>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Read the image.</strong> VGG16 (trained on ImageNet) turns each photo into a 512-number vector.</li>
+        <li><strong>Compare.</strong> Cosine similarity measures the angle between two vectors. Near 1 means the items look alike.</li>
+        <li><strong>Rank.</strong> The top matches come back with a match score, so the shopper sees similar styles first.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Built by Tamilselvan M · B.Tech Artificial Intelligence and Data Science</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
