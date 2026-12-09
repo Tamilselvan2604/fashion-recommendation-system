@@ -1,12 +1,12 @@
 # Fashion Recommendation System
 
 A visual fashion search engine. Pick a product photo and the app finds the
-items in the catalogue that look most like it. No tags, no text search — the
+items in the catalogue that look most like it. No tags, no text search - the
 matching uses the image itself.
 
 Built with **VGG16 deep features** and **cosine similarity**.
 
-**Author:** Tamilselvan M — B.Tech Artificial Intelligence and Data Science
+**Author:** Tamilselvan M - B.Tech Artificial Intelligence and Data Science
 
 ---
 
@@ -37,72 +37,66 @@ what a jacket is.
 
 ## Features
 
-- **Two ways to query** — click any catalogue item, or upload your own photo.
-- **No server needed for browsing** — the vectors ship with the page and the
-  browser does the maths. Open `index.html` and it works.
-- **Upload needs Python** — a new photo has to go through VGG16, so that call
+- **Two ways to query** - click any catalogue item, or upload your own photo.
+- **No server needed for browsing** - the vectors ship with the page and the
+  browser does the maths.
+- **Upload needs Python** - a new photo has to go through VGG16, so that call
   goes to the Flask endpoint.
 - **Category filter**, match scores, and a link that opens a comparison
-  directly: `index.html#item=denim-jacket`.
+  directly: `#item=denim-jacket`.
 
 ## Project structure
 
 ```
-fashion-recommender/
-├── index.html            page
-├── style.css             styles
-├── app.js                matching and rendering (cosine similarity in the browser)
-├── app.py                Flask app: serves the page, adds /api/recommend for uploads
-├── build_index.py        runs VGG16 on every product image and writes the vectors
-├── data/
-│   ├── products_src.json catalogue you edit (names, categories, prices)
-│   ├── products.json     catalogue used by the page
-│   └── embeddings.json   the 512-number vectors, one per item
-└── images/products/      12 product photos
+  index.html            page
+  style.css             styles
+  app.js                matching and rendering (cosine in the browser)
+  app.py                Flask app: serves the page, adds /api/recommend
+  build_index.py        runs VGG16 on every photo and writes the vectors
+  data/products_src.json   catalogue you edit
+  data/products.json       catalogue used by the page
+  data/embeddings.json     the 512-number vectors, built by build_index.py
+  images/products/         12 product photos
 ```
 
 ## Run it
 
 ```bash
-python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python app.py                                        # open http://127.0.0.1:3001
+python build_index.py
+python app.py
 ```
 
-First start downloads the VGG16 weights (about 528 MB) and caches them.
-The page also opens as a plain file: double-click `index.html`.
+Open port 3001 after that. `build_index.py` runs VGG16 on the 12 photos and
+writes `data/embeddings.json`. That file is not in git, because it comes from
+the model: build it once on your machine. The first run downloads the VGG16
+weights (about 528 MB) and caches them.
+
+Serve the folder over HTTP (the Flask app above, or a static server) so the
+page can read its JSON files.
 
 ## Add your own products
 
 1. Put the photo in `images/products/`.
 2. Add a line to `data/products_src.json` with `id`, `name`, `category`,
    `price` and `file`.
-3. Rebuild the index:
-
-```bash
-python build_index.py
-```
-
-The script prints each item as it embeds it and writes both JSON files.
+3. Rebuild the index with `python build_index.py`.
 
 ## API
 
-`POST /api/recommend` — form field `image` (JPEG, PNG or WebP).
-
-```bash
-curl -F "image=@images/products/blue-jeans.webp" http://127.0.0.1:3001/api/recommend
-```
+`POST /api/recommend` - form field `image` (JPEG, PNG or WebP).
 
 ```json
-{"query":"blue-jeans.webp","results":[{"id":"black-trousers","score":0.66,"name":"Black Formal Trousers", "...":"..."}]}
+{"query":"blue-jeans.webp","results":[{"id":"black-trousers","score":0.66}]}
 ```
 
-`GET /api/health` returns `{"ok": true, "upload": true, "items": 12}`.
+`GET /api/health` returns the item count.
 
 ## Tech
 
-Python · Flask · TensorFlow / Keras (VGG16) · NumPy · Pillow · HTML · CSS ·
-vanilla JavaScript
+Python, Flask, TensorFlow / Keras (VGG16), NumPy, Pillow, HTML, CSS and
+vanilla JavaScript.
 
 ## Limits and next steps
 
