@@ -1,0 +1,88 @@
+{
+  "products": [
+    {
+      "id": "denim-jacket",
+      "name": "Blue Denim Jacket",
+      "category": "Outerwear",
+      "price": 2499,
+      "file": "denim-jacket.webp"
+    },
+    {
+      "id": "white-shirt",
+      "name": "White Formal Shirt",
+      "category": "Shirts",
+      "price": 1299,
+      "file": "white-shirt.webp"
+    },
+    {
+      "id": "leather-jacket",
+      "name": "Black Leather Jacket",
+      "category": "Outerwear",
+      "price": 5999,
+      "file": "leather-jacket.webp"
+    },
+    {
+      "id": "floral-dress",
+      "name": "Red Floral Dress",
+      "category": "Dresses",
+      "price": 2199,
+      "file": "floral-dress.webp"
+    },
+    {
+      "id": "yellow-kurta",
+      "name": "Yellow Embroidered Kurta",
+      "category": "Ethnic",
+      "price": 1899,
+      "file": "yellow-kurta.webp"
+    },
+    {
+      "id": "white-sneakers",
+      "name": "White Canvas Sneakers",
+      "category": "Footwear",
+      "price": 2799,
+      "file": "white-sneakers.webp"
+    },
+    {
+      "id": "leather-bag",
+      "name": "Brown Leather Handbag",
+      "category": "Bags",
+      "price": 3499,
+      "file": "leather-bag.webp"
+    },
+    {
+      "id": "blue-jeans",
+      "name": "Blue Slim Jeans",
+      "category": "Bottomwear",
+      "price": 1799,
+      "file": "blue-jeans.webp"
+    },
+    {
+      "id": "grey-hoodie",
+      "name": "Grey Hoodie",
+      "category": "Sweatshirts",
+      "price": 1599,
+      "file": "grey-hoodie.webp"
+    },
+    {
+      "id": "black-trousers",
+      "name": "Black Formal Trousers",
+      "category": "Bottomwear",
+      "price": 1899,
+      "file": "black-trousers.webp"
+    },
+    {
+      "id": "striped-tee",
+      "name": "Striped T-Shirt",
+      "category": "T-Shirts",
+      "price": 899,
+      "file": "striped-tee.webp"
+    },
+    {
+      "id": "trench-coat",
+      "name": "Beige Trench Coat",
+      "category": "Outerwear",
+      "price": 6499,
+      "file": "trench-coat.webp"
+    }
+  ]
+}
